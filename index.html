@@ -1,0 +1,715 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HK & My Cariño ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(145deg,#170d24,#57213f,#9d405f);
+  color: white;
+  font-family: Georgia,serif;
+  overflow-x: hidden;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 30px;
+  padding: 13px 22px;
+  font-size: 15px;
+  margin: 7px;
+  background: linear-gradient(45deg,#ff477e,#ff91ae);
+  color: white;
+  transition: .25s;
+}
+
+button:hover {
+  transform: scale(1.06);
+}
+
+.container {
+  width: 92%;
+  max-width: 560px;
+  margin: 35px auto;
+  padding: 28px 20px;
+  text-align: center;
+  background: #ffffff12;
+  border: 1px solid #ffffff40;
+  border-radius: 25px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 35px #ff5b9450;
+}
+
+h1 {
+  color: #ffd4e5;
+  font-size: 34px;
+  margin: 14px 0;
+}
+
+h2 {
+  color: #ffc1d6;
+  margin: 14px 0;
+}
+
+p {
+  line-height: 1.8;
+  margin: 13px 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.couple {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin: 25px 0;
+}
+
+.character {
+  font-size: 65px;
+  animation: float 2.5s infinite ease-in-out;
+}
+
+.character:nth-child(2) {
+  animation-delay: .5s;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.heart {
+  font-size: 30px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.4); }
+}
+
+.scene {
+  font-size: 65px;
+  margin: 20px;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.progress {
+  height: 7px;
+  background: #ffffff30;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 18px 0;
+}
+
+#bar {
+  height: 100%;
+  width: 0%;
+  background: #ff8eae;
+  transition: .5s;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.choices button {
+  width: 100%;
+  margin: 0;
+  background: #ffffff20;
+  border: 1px solid #ffffff60;
+}
+
+.choices button:hover {
+  background: #ff477e;
+}
+
+.small {
+  color: #ffd5e5;
+  font-size: 13px;
+}
+
+.rose {
+  position: fixed;
+  top: -30px;
+  z-index: -1;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(400deg);
+    opacity: 0;
+  }
+}
+
+#answerBox {
+  text-align: left;
+  background: #ffffff12;
+  padding: 15px;
+  border-radius: 15px;
+  margin-top: 20px;
+  line-height: 1.8;
+}
+
+.footer {
+  font-size: 12px;
+  opacity: .8;
+  margin-top: 22px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="welcome">
+
+  <div class="couple">
+    <div class="character">👦🏻</div>
+    <div class="heart">❤️</div>
+    <div class="character">👧🏻</div>
+  </div>
+
+  <h1>HK & My Cariño</h1>
+
+  <h2>Our Little Love Story 🌹</h2>
+
+  <p>
+    Some people enter our lives unexpectedly.
+    Some memories stay forever.
+  </p>
+
+  <p>
+    This is not a story about a perfect relationship.
+    It is a story about two people,
+    memories, distance and an unwritten ending.
+  </p>
+
+  <p>🌹 Made with love by HK 🌹</p>
+
+  <button onclick="startStory()">Begin Our Story ❤️</button>
+
+  <button onclick="toggleMusic()" id="musicButton">
+    🎵 Turn On Music
+  </button>
+
+  <p class="small">
+    Take your time. There are no right or wrong answers.
+  </p>
+</div>
+
+
+<div class="container hidden" id="story">
+
+  <p class="small" id="chapterNumber"></p>
+
+  <div class="progress">
+    <div id="bar"></div>
+  </div>
+
+  <div class="scene" id="scene">🌹</div>
+
+  <h1 id="chapterTitle"></h1>
+
+  <h2 id="chapterSubtitle"></h2>
+
+  <p id="chapterText"></p>
+
+  <div id="questionArea" class="hidden">
+
+    <h2 id="question"></h2>
+
+    <div class="choices" id="choices"></div>
+
+  </div>
+
+  <div id="nextArea">
+    <button onclick="nextChapter()">Continue ❤️</button>
+  </div>
+
+  <p class="footer">HK & My Cariño · Our story 🌹</p>
+
+</div>
+
+
+<div class="container hidden" id="ending">
+
+  <div class="scene">🌹❤️🌹</div>
+
+  <h1>The Unwritten Ending</h1>
+
+  <p>
+    HK has shared his memories.
+    Now the next page belongs to you.
+  </p>
+
+  <h2>What would you like for the future?</h2>
+
+  <div class="choices">
+    <button onclick="finish('I would like us to keep talking ❤️')">
+      ❤️ I would like us to keep talking
+    </button>
+
+    <button onclick="finish('I would prefer to stay friends 🌷')">
+      🌷 I would prefer to stay friends
+    </button>
+
+    <button onclick="finish('I think it is better to close this chapter 🥀')">
+      🥀 I think it is better to close this chapter
+    </button>
+  </div>
+
+  <p class="small">
+    Choose honestly. Your feelings deserve respect.
+  </p>
+
+</div>
+
+
+<div class="container hidden" id="result">
+
+  <div class="scene">💌</div>
+
+  <h1>Thank You ❤️</h1>
+
+  <p>
+    Thank you for taking the time to read our story.
+  </p>
+
+  <div id="answerBox"></div>
+
+  <p>
+    Would you like HK to know your answers?
+  </p>
+
+  <button onclick="shareAnswers()">
+    Share my answers with HK ❤️
+  </button>
+
+  <button onclick="showFinalMessage()">
+    Keep my answers private 🌷
+  </button>
+
+  <p class="small">
+    Your answers are not secretly sent anywhere.
+    Sharing is entirely your choice.
+  </p>
+
+</div>
+
+
+<div class="container hidden" id="privateEnd">
+
+  <div class="scene">🌷</div>
+
+  <h1>Thank You, Cariño</h1>
+
+  <p>
+    Your answers will remain private on this device.
+  </p>
+
+  <p>
+    Whatever you feel, your choice deserves respect.
+  </p>
+
+  <h2>Take care. ❤️</h2>
+
+</div>
+
+
+<script>
+
+// STORY DATA
+
+const chapters = [
+
+{
+ title:"Chapter 1",
+ subtitle:"Where It All Began",
+ scene:"🏫",
+ text:"We studied at OAV. You were in Class 8, and I was in Class 10. We did not know what memories the future would bring. Our story started with a simple connection through Facebook Messenger.",
+ question:"Do you remember how our story began?",
+ choices:[
+  "Yes, I remember ❤️",
+  "I remember some parts 🌷",
+  "I don't remember clearly"
+ ]
+},
+
+{
+ title:"Chapter 2",
+ subtitle:"The First Date",
+ scene:"🌹",
+ text:"Our conversations slowly became special. Then came our first date. I still remember you wearing that beautiful red dress. It became one of the memories I never wanted to forget.",
+ question:"What do you remember most about that day?",
+ choices:[
+  "The red dress ❤️",
+  "Our conversations 💌",
+  "The feeling of that day 🌹",
+  "I remember something else"
+ ]
+},
+
+{
+ title:"Chapter 3",
+ subtitle:"The Memories We Shared",
+ scene:"🌙",
+ text:"We became close and shared personal moments, laughter and memories. Those moments meant a lot to me. I remember the closeness we shared, and I will always treat those memories with respect.",
+ question:"How do you look back at those memories?",
+ choices:[
+  "They are special to me ❤️",
+  "They were beautiful memories 🌷",
+  "My feelings have changed",
+  "I prefer not to answer"
+ ]
+},
+
+{
+ title:"Chapter 4",
+ subtitle:"The Silence",
+ scene:"🥀",
+ text:"After I completed Class 12, you suddenly disappeared from my life. I did not know the reason. I tried to contact you, but I did not have your phone number. Time passed, and many questions remained unanswered.",
+ question:"What do you think about that period?",
+ choices:[
+  "I remember that time",
+  "There were reasons I couldn't explain",
+  "I would rather leave the past behind",
+  "I prefer not to answer"
+ ]
+},
+
+{
+ title:"Chapter 5",
+ subtitle:"Finding You Again",
+ scene:"📱",
+ text:"During my third year of graduation, I found you again on Facebook. I tried to express that my feelings had not disappeared. You had changed, and life had moved forward, but we started talking again.",
+ question:"How do you feel about reconnecting?",
+ choices:[
+  "I'm glad we talked again ❤️",
+  "It was unexpected",
+  "I am still figuring out my feelings",
+  "I prefer not to answer"
+ ]
+},
+
+{
+ title:"Chapter 6",
+ subtitle:"The Unwritten Chapter",
+ scene:"💌",
+ text:"On 5 October 2026, I messaged you again. There is still a story in my heart, but I understand that your heart has its own voice. I don't want to decide your feelings for you. This time, I want you to choose what happens next.",
+ question:"What would you like to tell HK?",
+ choices:[
+  "I want to talk honestly ❤️",
+  "I need time to understand myself 🌷",
+  "I want us to remain friends",
+  "I don't know yet"
+ ]
+}
+
+];
+
+let current = 0;
+let answers = [];
+let finalChoice = "";
+let audioContext = null;
+let musicTimer = null;
+let musicOn = false;
+
+
+// START STORY
+
+function startStory() {
+ document.getElementById("welcome").classList.add("hidden");
+ document.getElementById("story").classList.remove("hidden");
+ showChapter();
+}
+
+
+// DISPLAY CHAPTER
+
+function showChapter() {
+
+ const c = chapters[current];
+
+ document.getElementById("chapterNumber").innerText =
+ "CHAPTER " + (current+1) + " OF 6";
+
+ document.getElementById("bar").style.width =
+ ((current+1)/6*100) + "%";
+
+ document.getElementById("scene").innerText = c.scene;
+ document.getElementById("chapterTitle").innerText = c.title;
+ document.getElementById("chapterSubtitle").innerText = c.subtitle;
+ document.getElementById("chapterText").innerText = c.text;
+
+ document.getElementById("questionArea").classList.add("hidden");
+ document.getElementById("nextArea").classList.remove("hidden");
+
+ document.getElementById("question").innerText = c.question;
+
+ const choices = document.getElementById("choices");
+ choices.innerHTML = "";
+
+ c.choices.forEach(choice => {
+  const button = document.createElement("button");
+  button.innerText = choice;
+  button.onclick = () => selectAnswer(choice,button);
+  choices.appendChild(button);
+ });
+
+}
+
+
+// NEXT CHAPTER
+
+function nextChapter() {
+
+ document.getElementById("questionArea").classList.remove("hidden");
+ document.getElementById("nextArea").classList.add("hidden");
+
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+
+// SAVE ANSWER
+
+function selectAnswer(choice,button) {
+
+ answers[current] = choice;
+
+ const buttons = document.querySelectorAll("#choices button");
+
+ buttons.forEach(b => {
+  b.style.background = "#ffffff20";
+ });
+
+ button.style.background = "#ff477e";
+
+ setTimeout(() => {
+
+  current++;
+
+  if(current < chapters.length) {
+   showChapter();
+  } else {
+   document.getElementById("story").classList.add("hidden");
+   document.getElementById("ending").classList.remove("hidden");
+   window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+ },500);
+
+}
+
+
+// ENDING CHOICE
+
+function finish(choice) {
+
+ finalChoice = choice;
+
+ document.getElementById("ending").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+
+ let html = "";
+
+ chapters.forEach((chapter,index) => {
+
+  html += "<p><b>" + chapter.title + ":</b><br>" +
+  escapeHTML(answers[index] || "No answer") + "</p>";
+
+ });
+
+ html += "<p><b>My ending choice:</b><br>" +
+ escapeHTML(finalChoice) + "</p>";
+
+ document.getElementById("answerBox").innerHTML = html;
+
+ window.scrollTo({top:0,behavior:"smooth"});
+
+}
+
+
+// SAFE TEXT
+
+function escapeHTML(text) {
+ return String(text).replace(/[&<>"']/g, function(c) {
+  return {
+   "&":"&amp;",
+   "<":"&lt;",
+   ">":"&gt;",
+   '"':"&quot;",
+   "'":"&#39;"
+  }[c];
+ });
+}
+
+
+// SHARE ANSWERS
+
+async function shareAnswers() {
+
+ let message = "HK & My Cariño ❤️\n\nMy answers:\n\n";
+
+ chapters.forEach((chapter,index) => {
+  message += chapter.title + ": " +
+  (answers[index] || "No answer") + "\n\n";
+ });
+
+ message += "My ending choice: " + finalChoice;
+
+ if(navigator.share) {
+
+  try {
+   await navigator.share({
+    title:"My answers for HK ❤️",
+    text:message
+   });
+  } catch(error) {
+   // User may cancel sharing.
+  }
+
+ } else if(navigator.clipboard && window.isSecureContext) {
+
+  try {
+   await navigator.clipboard.writeText(message);
+   alert("Your answers were copied. You can now send them to HK.");
+  } catch(error) {
+   alert("Sharing is unavailable in this browser.");
+  }
+
+ } else {
+  window.prompt("Copy your answers and send them to HK:",message);
+ }
+
+}
+
+
+// PRIVATE ENDING
+
+function showFinalMessage() {
+
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("privateEnd").classList.remove("hidden");
+
+ window.scrollTo({top:0,behavior:"smooth"});
+
+}
+
+
+// FALLING ROSES
+
+function createRose() {
+
+ const rose = document.createElement("div");
+
+ rose.className = "rose";
+ rose.innerText = Math.random() > .5 ? "🌹" : "❤️";
+
+ rose.style.left = Math.random()*100 + "vw";
+ rose.style.fontSize = (15+Math.random()*15)+"px";
+ rose.style.animationDuration = (5+Math.random()*5)+"s";
+
+ document.body.appendChild(rose);
+
+ setTimeout(() => rose.remove(),10000);
+
+}
+
+setInterval(createRose,700);
+
+
+// SOFT ORIGINAL PIANO-LIKE MUSIC
+
+function pianoNote(frequency) {
+
+ if(!audioContext) return;
+
+ const oscillator = audioContext.createOscillator();
+ const gain = audioContext.createGain();
+
+ oscillator.type = "sine";
+ oscillator.frequency.value = frequency;
+
+ gain.gain.setValueAtTime(.0001,audioContext.currentTime);
+ gain.gain.exponentialRampToValueAtTime(.055,audioContext.currentTime+.08);
+ gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+1.5);
+
+ oscillator.connect(gain);
+ gain.connect(audioContext.destination);
+
+ oscillator.start();
+ oscillator.stop(audioContext.currentTime+1.6);
+
+}
+
+function toggleMusic() {
+
+ const button = document.getElementById("musicButton");
+
+ if(!audioContext) {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if(!Audio) {
+   alert("Music is not supported in this browser.");
+   return;
+  }
+  audioContext = new Audio();
+ }
+
+ if(!musicOn) {
+
+  audioContext.resume();
+
+  const melody = [
+   261.63,329.63,392.00,329.63,
+   293.66,349.23,440.00,349.23,
+   261.63,329.63,392.00,523.25
+  ];
+
+  let index = 0;
+
+  musicTimer = setInterval(() => {
+   pianoNote(melody[index % melody.length]);
+   index++;
+  },550);
+
+  musicOn = true;
+  button.innerText = "🔇 Turn Off Music";
+
+ } else {
+
+  clearInterval(musicTimer);
+  musicOn = false;
+  button.innerText = "🎵 Turn On Music";
+
+ }
+
+}
+
+</script>
+
+</body>
+</html>
